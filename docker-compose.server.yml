@@ -1,0 +1,12 @@
+# Server override for vps-1 (Hetzner) — breakwater as a tenant on
+# 127.0.0.1:8087, behind Caddy at breakwater.eveningstack.com.
+# The only secret is the DB password, which lives in
+# /srv/breakwater/.env (DB_PASSWORD, compose interpolation only —
+# the base file feeds it to both the db container and the app DSN).
+# That file is never committed.
+services:
+  db:
+    ports: !override []
+
+  app:
+    ports: !override ["127.0.0.1:8087:8087"]

@@ -3,7 +3,7 @@ services:
     image: postgres:16
     environment:
       POSTGRES_USER: breakwater
-      POSTGRES_PASSWORD: breakwater
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-breakwater}
       POSTGRES_DB: breakwater
     ports:
       - "5438:5432"
