@@ -1,0 +1,5 @@
+/breakwater
+*.log
+
+# local secrets (compose env_file)
+env

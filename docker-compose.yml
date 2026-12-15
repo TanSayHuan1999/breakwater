@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: breakwater
+      POSTGRES_PASSWORD: breakwater
+      POSTGRES_DB: breakwater
+    ports:
+      - "5438:5432"
+    volumes:
+      - breakwater-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U breakwater -d breakwater"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
+  app:
+    build: .
+    env_file:
+      - path: ./env
+        required: false
+    environment:
+      DATABASE_URL: postgres://breakwater:${DB_PASSWORD:-breakwater}@db:5432/breakwater?sslmode=disable
+      PORT: "8087"
+      # Set BASELINE=1 (here or in ./env) to run the naive mode.
+      BASELINE: ${BASELINE:-}
+      NODES: ${NODES:-node-a:500,node-b:500}
+    ports:
+      - "8087:8087"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  breakwater-db:
