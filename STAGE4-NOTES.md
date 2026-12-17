@@ -23,3 +23,15 @@
   sections, verified USAGE guide. No demo video (the reproducible
   load harness is the demo; a video can be made if Say Huan wants
   one). Pins are full (6/6) — the pin question is his call.
+
+## Addendum (2026-12-17): demo video + pin
+
+- Pin: Say Huan chose breakwater for the profile, swapping out
+  acquisitions (applied + verified 2026-12-15). Pins now: settle,
+  slotwise, pg-lens-mcp, relayhook, modelgate, breakwater.
+- Demo video made at his request: v1 filmed runs (baseline herd
+  admitted 799 into the 300-slot node; hardened exactly 300; DB
+  killed 11.8s mid-herd, counter consistent), v2 swapped the music
+  bed for a much softer synthesized pad (~11 dB quieter, measured),
+  v3 rewrote the title card in plain words. v3 embedded in the
+  README "## Demo" section via git on 2026-12-17.

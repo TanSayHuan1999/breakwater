@@ -27,6 +27,13 @@ the measured results of running the same storm against both:
   excess requests fast (503 + `Retry-After`) instead of queueing
   them into the database.
 
+## Demo
+
+https://github.com/user-attachments/assets/3dedd6c6-f809-4e94-91e1-396cac411b16
+
+_57 seconds, all real runs: the storm against the baseline, the same
+storm against the hardened broker, and Postgres killed mid-herd._
+
 ## What broke
 
 The baseline's admission is three steps — read the node's capacity,
