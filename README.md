@@ -1,5 +1,9 @@
 # breakwater
 
+A popular VPN node drops, and thousands of people reconnect at the same instant — the rush itself knocks the server over.
+A failure from real work, rebuilt here and measured.
+The ordinary version let 799 people into a node with 300 places; the fixed version lets in exactly 300 — not one more.
+
 **Surviving the reconnect storm.**
 
 breakwater is a session broker for a VPN-like platform. Nodes have a
